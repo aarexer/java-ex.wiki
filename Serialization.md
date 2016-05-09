@@ -16,6 +16,7 @@ And ofcourse if we use reflection - it's not optimize. And another one - when we
 And what about parent class? If our class is serializable, what about parent class? Parent class isn't serializable!
 *When we deserialize our class - we call constructor without parameters!* And we don't call constructor of class which we try to deserialize.
 If we havn't got this constructor - we catch an error.
+After our example in code - we have class with parameter i which we recieve after deserialization and other parameters create default constructor.
 
 #### Externalizable
 todo
