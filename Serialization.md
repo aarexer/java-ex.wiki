@@ -18,5 +18,21 @@ And what about parent class? If our class is serializable, what about parent cla
 If we haven't got this constructor - we catch an error.
 After our example in code - we have class with parameter i which we recieve after deserialization and other parameters create default constructor.
 
-#### Externalizable
-todo
+#### Externalizable interface
+Another approach!
+Instead of `java.io.Serializable` this interface contains two methods – `writeExternal(ObjectOutput)` and `readExternal(ObjectInput)`. All logic of serialization and deserialization is here.
+
+How it works?
+First of all we call default constructor. And that is why we *MUST* have public default constructor. All children should have it too.
+_After_ that on new object of our class we call methods(readExternal) and all our fields are filling data.
+If field is `transient` - it should have default value.
+
+### Remarks
+And thats important to say:
+* `Static` fields doesn't serialize in standart approach, but in theory we can(don't do it!) serialize it by Externalizable.
+* We can't deserialize `final` fields of class - cause we use consrtuctor.
+
+### Serial Version UID
+Why we have private static final long serialVersionUID?
+This field contains unique id version of  serizalization class. It calculates by fields, order of field declaring, methods and etc. And if we change class state - we change this id.
+And this field writes to the serialization stream, when we deserialize our object we compare ids and if anything is wrong - throw exception.
