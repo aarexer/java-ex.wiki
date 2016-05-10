@@ -29,11 +29,29 @@ We implement Serializable interface and put two methods to our class:
 
 And when we serialize our object - java calls these methods! But we should implement these methods only if we want  special handling during the serialization and deserialization process.
 
+In writeObject, for example:
+```java
+private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
+stream.defaultWriteObject(); // default serialization
+//our special serialization
+}
+```
+
+In readObject, for example:
+```java
+private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException {
+stream.defaultReadObject(); // default deserialization
+//our special deserialization and using setters
+}
+```
+
 To sum up:
 * If our parent class is Serializable - all children are serializable.
 * If child class is Serializable, but parent isn't - parent's fileds initialize by default constructor.
 * `java.io.Serializable` - is a mark, label, all classes which we want to serialize should implement it.
 * We can use special handling during serialization and deserialization - just implement special methods in class.
+* In Serialization process: our class metadata, parent metadata, patent data , our class data.
+* In Deserialization process: parent metadata, our class metadata, our class data, parent data.
 
 #### Externalizable interface
 Another approach!
