@@ -68,15 +68,23 @@ If field is `transient` - it should have default value.
 
 To sum up:
 * If we implement both interfaces - Externalizable and Serializable - the Externalizable has high priority.
-* todo
+* Externalizable is more flexible.
+* Externalizable has a good gain in terms of the serialized data.
 
 ### Remarks
 And it's important to say:
 * `Static` fields doesn't serialize in standart approach, but in theory we can(don't do it!) serialize it by Externalizable.
 * We can't deserialize `final` fields of class - cause we use consrtuctor.
+* After deserialization we __MUST__ check our object for correctness - and throw `java.io.InvalidObjectException.` if our object is wrong.
+*And we have difficulties when we want to serialzie/deserialize Singleton object.
 
 ### Serial Version UID
 Why we have private static final long serialVersionUID?
 This field contains unique id version of  serizalization class. It calculates by fields, order of field declaring, methods and etc. And if we change class state - we change this id.
 And this field writes to the serialization stream, when we deserialize our object we compare ids and if anything is wrong - throw exception. Java _strongly_ recommended to declare this field.
 It's your guarantee that all process was correct.
+
+##XML Serialization
+### About
+We can use another serialization in java - just serialize our object in xml. 
+It's not binary serialization. How we can do it?
