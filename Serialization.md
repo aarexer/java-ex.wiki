@@ -28,7 +28,7 @@ _After_ that on new object of our class we call methods(readExternal) and all ou
 If field is `transient` - it should have default value.
 
 ### Remarks
-And thats important to say:
+And it's important to say:
 * `Static` fields doesn't serialize in standart approach, but in theory we can(don't do it!) serialize it by Externalizable.
 * We can't deserialize `final` fields of class - cause we use consrtuctor.
 
