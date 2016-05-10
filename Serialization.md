@@ -10,7 +10,7 @@ The right answer is - two ways! We can:
 Let's talk about it more detail!
 
 #### Serializable interface
-Standart serialization in Java works by Reflection API, class puzzle out for the fields and writes to the output.
+Standart serialization in Java works through Reflection API, class puzzles out for the fields and writes to the output.
 And ofcourse if we use reflection - it's not _optimal_. And another one - when we use standart serialization  we don't call constructor of the class in deserialization, we reserve memory for the class and after that all class fields fill by values from stream(input). _*We don't call constructor*_!
 
 And what about parent class? If our class is serializable, what about parent class? Parent class isn't serializable!
