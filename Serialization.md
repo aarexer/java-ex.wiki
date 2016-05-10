@@ -66,6 +66,10 @@ First of all we call default constructor. And that is why we **MUST** have publi
 __After__ that on new object of our class we call methods(readExternal) and all our fields are filling data.
 If field is `transient` - it should have default value.
 
+To sum up:
+* If we implement both interfaces - Externalizable and Serializable - the Externalizable has high priority.
+* todo
+
 ### Remarks
 And it's important to say:
 * `Static` fields doesn't serialize in standart approach, but in theory we can(don't do it!) serialize it by Externalizable.
