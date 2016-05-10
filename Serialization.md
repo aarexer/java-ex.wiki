@@ -52,6 +52,7 @@ To sum up:
 * We can use special handling during serialization and deserialization - just implement special methods in class.
 * In Serialization process: our class metadata, parent metadata, patent data , our class data.
 * In Deserialization process: parent metadata, our class metadata, our class data, parent data.
+* If we have non-Serializable field in class and this field isn't `null` - we have a problem and exception.
 
 #### Externalizable interface
 Another approach!
