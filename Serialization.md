@@ -56,11 +56,13 @@ To sum up:
 #### Externalizable interface
 Another approach!
 
-Instead of `java.io.Serializable` this interface contains two methods – `writeExternal(ObjectOutput)` and `readExternal(ObjectInput)`. All logic of serialization and deserialization is here. We don't write any metadata of parent classes! We _only_ call implplemented method - and this method serialize out class as we want. It's very flexible way. And often we write less information than when we use first way. Cause we don't write metadata, meta information!
+Instead of `java.io.Serializable` this interface contains two methods – `writeExternal(ObjectOutput)` and `readExternal(ObjectInput)`. All logic of serialization and deserialization is here. We don't write any metadata of parent classes! 
+
+We __only__ call implplemented method - and this method serialize out class as we want. It's very flexible way. And often we write less information than when we use first way. Cause we don't write metadata, meta information!
 
 How it works?
-First of all we call default constructor. And that is why we *MUST* have public default constructor. All children should have it too.
-_After_ that on new object of our class we call methods(readExternal) and all our fields are filling data.
+First of all we call default constructor. And that is why we **MUST** have public default constructor. All children should have it too.
+__After__ that on new object of our class we call methods(readExternal) and all our fields are filling data.
 If field is `transient` - it should have default value.
 
 ### Remarks
