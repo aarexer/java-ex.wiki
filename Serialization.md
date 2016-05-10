@@ -74,4 +74,5 @@ And it's important to say:
 ### Serial Version UID
 Why we have private static final long serialVersionUID?
 This field contains unique id version of  serizalization class. It calculates by fields, order of field declaring, methods and etc. And if we change class state - we change this id.
-And this field writes to the serialization stream, when we deserialize our object we compare ids and if anything is wrong - throw exception.
+And this field writes to the serialization stream, when we deserialize our object we compare ids and if anything is wrong - throw exception. Java _strongly_ recommended to declare this field.
+It's your guarantee that all process was correct.
