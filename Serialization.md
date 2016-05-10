@@ -21,9 +21,11 @@ After our example in code - we have class with parameter `i` which we recieve af
 
 And another one interesting moment:
 We implement Serializable interface and put two methods to our class:
-`private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException;
+```java
+ private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException;
  private void writeObject(java.io.ObjectOutputStream stream) throws IOException;
- private void readObjectNoData() throws ObjectStreamException;`
+ private void readObjectNoData() throws ObjectStreamException;
+```
 
 And when we serialize our object - java calls these methods! But we should implement these methods only if we want  special handling during the serialization and deserialization process.
 
