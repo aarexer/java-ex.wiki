@@ -1,3 +1,4 @@
+##Binary Serialization
 ### About
 A lot of people think that serialization is quite simple - all that we do is implement `java.io.Serializable` interface.
 
@@ -16,7 +17,21 @@ And ofcourse if we use reflection - it's not _optimal_. And another one - when w
 And what about parent class? If our class is serializable, what about parent class? Parent class isn't serializable!
 *When we deserialize our class - we call constructor without parameters!* And we don't call constructor of class which we try to deserialize.
 If we haven't got this constructor - we catch an error.
-After our example in code - we have class with parameter i which we recieve after deserialization and other parameters create default constructor.
+After our example in code - we have class with parameter `i` which we recieve after deserialization and other parameters create default constructor.
+
+And another one interesting moment:
+We implement Serializable interface and put two methods to our class:
+`private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException;
+ private void writeObject(java.io.ObjectOutputStream stream) throws IOException;
+ private void readObjectNoData() throws ObjectStreamException;`
+
+And when we serialize our object - java calls these methods! But we should implement these methods only if we want  special handling during the serialization and deserialization process.
+
+To sum up:
+* If our parent class is Serializable - all children are serializable.
+* If child class is Serializable, but parent isn't - parent's fileds initialize by default constructor.
+* `java.io.Serializable` - is a mark, label, all classes which we want to serialize should implement it.
+* We can use special handling during serialization and deserialization - just implement special methods in class.
 
 #### Externalizable interface
 Another approach!
