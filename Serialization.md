@@ -117,3 +117,17 @@ It's not neccessary that your field have getters and setters. Cause we use Refle
 If we have collections - we can use XmlElementWrapper annotation.
 It's all simple and you can see examples in code.
 JAXB has a lot of annotations, which can help you to save your object as you want, for example, you can set the order of writing fields in xml and etc.
+
+##JSON Serialization
+JSON is very good choice cause it has a good syntax, a lot of libs, small size.
+In this example we would use library `GSON` .
+
+Why GSON?
+* Good speed when we work with large data.
+* Wokr whithout annotatioans and metadata. We simply can say - i want this object convert to JSON.
+* We can handle order of dumping.
+* Work with `null`.
+* Simple to use and work.
+
+It's very good choice, simple and powerful, without annotatioans and metadata.
+Just try it.
