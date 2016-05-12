@@ -88,3 +88,29 @@ It's your guarantee that all process was correct.
 ### About
 We can use another serialization in java - just serialize our object in xml. 
 It's not binary serialization. How we can do it?
+### JAXB
+Java Architecture for XML Binding.
+
+With this approach we can use XML-schema(XSD)and match our Java object with XML-documents.
+It's also known as marshalling and demarshalling processes.
+JAXB can generate XSD, validate schemes. And it's configure with Annotations.
+
+JAXB in Java SE and it's another plus.
+
+* First of all we should annotate like `@XmlRootElement` the main, root, element. We can have only one root element.
+* Secondly we should annotate accessor type - `@XmlAccessorType(XmlAccessType.____)` - replace ___ as you want, for example put - `XmlAccessType.NONE`.
+
+A little bit more information about it:
+
+* XmlAccessType.NONE - We save only annotated elements(fields).
+* XmlAccessType.FILED - We save all fields but whithout static and transient fields.
+* XmlAccessType.PROPERTY - All getters/setters pairs and annotated fields.
+* XmlAccessType.PUBLIC - All public fields and annotated fields.
+
+I think thats all clear. Let's continue.
+
+* After that annotate all fields which you want by `@XmlElement`.
+It's not neccessary that your field have getters and setters. Cause we use Reflection.
+
+If we have collections - we can use XmlElementWrapper annotation.
+It's all simple and you can see examples in code.
