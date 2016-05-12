@@ -122,12 +122,23 @@ JAXB has a lot of annotations, which can help you to save your object as you wan
 JSON is very good choice cause it has a good syntax, a lot of libs, small size.
 In this example we would use library `GSON` .
 
-Why GSON?
+####Why GSON?
 * Good speed when we work with large data.
 * Wokr whithout annotatioans and metadata. We simply can say - i want this object convert to JSON.
 * We can handle order of dumping.
 * Work with `null`.
 * Simple to use and work.
+
+####How we can configure it?
+We should create `GSON Builder`:
+```java
+Gson gsonBuilder = new GsonBuilder().setPrettyPrinting().create();
+```
+When we build our Gson parser - we can call another methods like:
+* excludeFieldsWithModifiers()
+* setDateFormat()
+
+and etc.
 
 It's very good choice, simple and powerful, without annotatioans and metadata.
 Just try it.
