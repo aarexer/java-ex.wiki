@@ -1,3 +1,5 @@
+###Examples:
+All examples in module `code-examples` in package `serialization`.
 ##Binary Serialization
 ### About
 A lot of people think that serialization is quite simple - all that we do is implement `java.io.Serializable` interface.
@@ -114,3 +116,4 @@ It's not neccessary that your field have getters and setters. Cause we use Refle
 
 If we have collections - we can use XmlElementWrapper annotation.
 It's all simple and you can see examples in code.
+JAXB has a lot of annotations, which can help you to save your object as you want, for example, you can set the order of writing fields in xml and etc.
