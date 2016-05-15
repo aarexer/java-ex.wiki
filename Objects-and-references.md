@@ -32,7 +32,7 @@ Next interesting moment is `String concatenation`.
 ##### String concatenation
 Concat operator requires that at least one operand should be String. If it's true - operator converts the second operand by `toString()` method(if the reference is `null` or toString() returns `null` - we work with String `"null"`) and after that we create new String object with result of concatination.
 
-###### Instanceof operator
+##### Instanceof operator
 It's very important operator.
 
 //todo
