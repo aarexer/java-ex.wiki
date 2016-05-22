@@ -1,9 +1,3 @@
-# Patterns
-todo
-
-## DAO
-todo
-
-## Singleton
-todo
+## Patterns
+[Singleton](https://github.com/aarexer/java-ex/wiki/Singleton)
 
