@@ -123,7 +123,7 @@ When we create our object, we:
 * initialize pointer 
 * call object constructor
 
-And on very-very a low probability(in some JVMs for example) we can start to use our object **before** last point in list above.
+And on very-very low probability(in some JVMs for example) we can start to use our object **before** last point in list above.
 Thats why - use volatile, just in case.
 
 **It's good!**
