@@ -27,7 +27,7 @@ As we can see by default string representation has name of the class and it's ha
 If it's necessary - we can override this method as we want. For example if we have class Person with name and age fields - we can write toString which return String with name and age.
 When we try to print our class - we use toString too.
 
-In JavaDoc it's recommended that akk subclasses override this method
+In JavaDoc it's recommended that all subclasses override this method
 
 ### finalize
 todo
