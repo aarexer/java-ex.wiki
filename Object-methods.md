@@ -30,4 +30,9 @@ When we try to print our class - we use toString too.
 In JavaDoc it's recommended that all subclasses override this method
 
 ### finalize
-todo
+When finalize is called?
+
+As we can see from docs:
+>Called by the garbage collector on an object when garbage collection determines that there are no more references to the object.
+
+//todo
