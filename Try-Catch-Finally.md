@@ -70,3 +70,34 @@ method();
 But we catch RE and Errors too!
 
 It's helpful to have your own Exceptions. For example, we have method2() and this method can throw 3 different Exception. If we have our hierarchy - we simply write 3 catch block for each exception. if we havn't this - we have one catch block with Exception signature where we catch our exceptions and try to understand wtf.
+
+If our exception interrupt thread  we can use `Thread.UncaughtExceptionHandler`.
+
+And be carefull with handling!
+```java
+public static void main(String[] args){
+        try {
+            try {
+                throw new Exception("0");
+            } finally {
+                if (true) {
+                    throw new IOException("1");
+                }
+                System.err.println("2");
+            }
+        } catch (IOException ex) {
+            System.err.println(ex.getMessage());
+        } catch (Exception ex) {
+            System.err.println("3");
+            System.err.println(ex.getMessage());
+        }
+    }
+```
+
+After this code we have "1" on output!
+
+####To sum up
+* Use checked exceptions if we know that in this case we can have error.
+* Use unchecked exceptions if error - is our mistake.
+* Try to have your own exceptions with messages.
+* Always use finally, if you work with resources and try to use try-with-resources
