@@ -12,4 +12,4 @@ Let's try:
 1. [Serialization](https://github.com/aarexer/java-ex/wiki/Serialization)
 2. [Objects and references](https://github.com/aarexer/java-ex/wiki/Objects-and-references)
 3. [Patterns](https://github.com/aarexer/java-ex/wiki/Patterns)
-4. [Exceptions](https://github.com/aarexer/java-ex/wiki/Try-Catch-Finally)
+4. [Exceptions](https://github.com/aarexer/java-ex/wiki/Exceptions)
