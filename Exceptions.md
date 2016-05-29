@@ -69,6 +69,29 @@ method();
 
 But we catch RE and Errors too!
 
+For example try to catch RE:
+```java
+try {
+   String numberAsString = "one";
+   Double res = Double.valueOf(numberAsString);
+    } catch (RuntimeException re) {
+            System.out.println("Error while convert string to double!");
+    }
+```
+
+And let's catch Error:
+
+```java
+        try {
+            throw new Error();
+        } catch (RuntimeException re) {
+            System.out.println("RE");
+        } catch (Error error) {
+            System.out.println("ERROR");
+        }
+    }
+```
+
 It's helpful to have your own Exceptions. For example, we have method2() and this method can throw 3 different Exception. If we have our hierarchy - we simply write 3 catch block for each exception. if we havn't this - we have one catch block with Exception signature where we catch our exceptions and try to understand wtf.
 
 If our exception interrupt thread  we can use `Thread.UncaughtExceptionHandler`.
@@ -101,3 +124,5 @@ After this code we have "1" on output!
 * Use unchecked exceptions if error - is our mistake.
 * Try to have your own exceptions with messages.
 * Always use finally, if you work with resources and try to use try-with-resources
+* We can throw our exception by `throw`
+* We can show that the method can throw an exception by `throws`
