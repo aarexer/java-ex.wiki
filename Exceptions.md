@@ -14,6 +14,7 @@ As we can see below, we have super class - `java.lang.Throwable` and two success
 
 And `java.lang.Exception` is a super class for `java.lang.RuntimeException`
 `java.lang.Throwable` and `java.lang.Exception`is checked exception, `java.lang.RuntimeException` and `java.lang.Error` is unchecked.
+Checked exceptions are checked by the compiler at compile time.
 
 We can catch exceptions. And we can catch all kinds of Exceptions.
 
@@ -126,3 +127,4 @@ After this code we have "1" on output!
 * Always use finally, if you work with resources and try to use try-with-resources
 * We can throw our exception by `throw`
 * We can show that the method can throw an exception by `throws`
+* All checked exceptions must be explicitly caught with a catch block.
