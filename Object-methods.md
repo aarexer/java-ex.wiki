@@ -57,3 +57,41 @@ But overriding this method in some cases is good. For example, if we have an obj
 And we can use `PhantomReference ` instead of finalize()!
 
 To sum up: Don't use it whithout really *BIG* necessity.
+
+### hashCode
+Ofcourse all of us know that `hashCode()` returns a hash code value for the object.
+And as we can see - it's a native method.
+
+```java
+ public native int hashCode();
+```
+
+Why we need this method?Why we need to use hash code in Java?
+And that's why - hash code is very important thing for compare objects!
+If two Objects have a different hash codes - it's a flag, that we have two different objects!
+But if we have two Objects with same hash codes - it doesn't mean that we have two equal objects.
+This situation - when we have different objects with the same hash codes - named as `collision`.
+
+But!
+If we write something like:
+```java
+class A {
+   private int a;
+   public A(int a) { this.a = a; }
+}
+
+//code
+
+print(new A(4).hashCode());
+print(new A(4).hashCode());
+```
+
+We would have different hash codes. Why? Cause we should override the standart `hashCode()` method, otherwise - when we call hashCode() - we call native method, from `Object` not from our class.
+
+And it's interesting to know, that Integer and another Number classes return there wrapped value.
+And Maps use hash codes, it's very important part of map working.
+
+To sum up: Very important method, need for equals, maps and etc.
+
+### equals
+//todo
