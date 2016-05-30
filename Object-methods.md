@@ -44,7 +44,7 @@ And another **wrong** thought - that if the finalize method lock GC thread - Gar
 It's **wrong**.
 
 First of all:
-The GC doesn't call `finalize()` method directly, GC adds corresponding objects to the list, and calls static method ` java.lang.ref.Finalizer.register(Object).
+The GC doesn't call `finalize()` method directly, GC adds corresponding objects to the list, and calls static method ` java.lang.ref.Finalizer.register(Object)`.
 Finalizer class object is a reference to the object for which it is necessary to call finalize (), and stores a reference to the next and previous `Finalizer`, forming a doubly linked list.
 The `finalize()` call happens in a separate thread «Finalizer» (`java.lang.ref.Finalizer.FinalizerThread`), which is created when you run the virtual machine (or rather in the static section Startup Finalizer class). `finalize()` method called sequentially in the order in which were added to the list by the garbage collector. Accordingly, if any `finalize ()` will hang he will hang stream «Finalizer», but not the garbage collector. This means in particular that the objects do not have a method `finalize()`(have an empty method), will be properly disposed of, but have to be added to the queue until the droop flow «Finalizer», completes the application or run out of memory.
 
