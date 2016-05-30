@@ -13,5 +13,7 @@ Let's try:
 2. Object.
      * [Objects and references](https://github.com/aarexer/java-ex/wiki/Objects-and-references)
      * [Object methods](https://github.com/aarexer/java-ex/wiki/Object-methods)
-3. [Patterns](https://github.com/aarexer/java-ex/wiki/Patterns)
-4. [Exceptions](https://github.com/aarexer/java-ex/wiki/Exceptions)
+3. Patterns
+     * [Singleton](https://github.com/aarexer/java-ex/wiki/Singleton)
+4. Exceptions
+     * [Exceptions](https://github.com/aarexer/java-ex/wiki/Exceptions)
