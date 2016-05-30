@@ -58,6 +58,16 @@ And we can use `PhantomReference ` instead of finalize()!
 
 To sum up: Don't use it whithout really *BIG* necessity.
 
+### getClass
+Returns the runtime class of this Object.
+
+How it looks?
+```java
+public final native Class<?> getClass();
+```
+
+It's usefull for java reflection.
+
 ### hashCode
 Ofcourse all of us know that `hashCode()` returns a hash code value for the object.
 And as we can see - it's a native method.
