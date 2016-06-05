@@ -1,19 +1,19 @@
-## About
-Singleton is a design pattern which guarentee that we can have one(in some cases - not one) instance of our class.
-It's very useful in different situations, for example, database service, logger manager and etc.
+## Введение
+Singleton - это паттерн, который гарантирует, что мы можем иметь один(в некоторых случаях не только один) экземпляр данного класса, без возможности прямого создания.
+Полезен в случаях, когда нам необходимо иметь только один экземпляр, т.е например менеджер работы с БД, логгер и т.д
+В таких случаях нам не только не надо иметь еще один менеджер или логгер, но и это может быть опасно, так как начнут появляться ошибки.
 
-For example:
+Самый простой пример, это:
 ```java
 public enum Car{
     DODGE, LAND_ROVER, AUDI
 }
 ```
-We can't create another instances of Car enum, and have only one specimen of each.
-So, a key feature of this template - the inability to create instances of the class, in addition provided.
+Мы не можем создать никак новые инстансы класса Car и каждый из них существует в единственном экземпляре.
 
-Implementations of this patterns:
-## Implementations
-#### Zero attempt
+Разберем другие реализации паттерна:
+## Реализации
+#### Попытка номер 0
 ```java
 class Singleton {
 private static Singleton instance = new Singleton();;
@@ -24,14 +24,17 @@ return instance;
 }
 }
 ```
-Without lazy initialization and without handling exceptions.
+Разумеется, если чуть-чуть подумать, то мы можем написать что-то подобное.
 
-Simple way, it's not good, but not bad. So-so.
+Минусы этого подхода в том, что мы не используем ленивую инициализацию - мы сразу создаем объект класса, а также, что мы не сможем обрабатывать exceptions.
 
-* [Example](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/EagerInitializedSingleton.java)
-* [Example with try-catch](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/StaticBlockSingleton.java)
+Тем не менее, это не самый плохой вариант.
+**Пойдет**
 
-#### First attempt
+* [Пример 1](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/EagerInitializedSingleton.java)
+* [Пример с обработкой ошибок](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/StaticBlockSingleton.java)
+
+#### Попытка номер 1
 ```java
 class Singleton {
 private static Singleton instance;
@@ -45,19 +48,22 @@ return instance;
 }
 }
 ```
-But it works fine only without multithreading. Why?
-Cause if we have more than one thread the first thread try to getInstance() of our Singleton, it see that instance is `null` and initialize it, but in the same time the second thread can call getInstance() and it see that instance is null too, cause first doesn't initialize instance yet. And second thread create another instance of Singleton() and it's bad, for example if creating new instance of our class is very expensive.
+Мы решили учесть замечание про ленивую инициализацию, поэтому вынесли создание экземпляра класса в метод, т.е по обращению.
+Однако такой способ - плох, он будет правильно работать только без многопоточного доступа.
+Почему?
 
-Bad for multithreading.
-**It's not good.**
+Потому что, если у нас есть несколько потоков, и первый из них обращается к методу `getInstance()` нашего класса, он видит, что instance -  `null` и создает объект, но в это же время другой поток может также обратиться к  `getInstance()` увидеть, что instance -  `null`(так как еще не создался объект, он только начал создаваться).И второй поток также начнет создавать объект Singleton() т.е по сути мы дважды создали объект и в ссылке instance будет именно второй хранится. Это плохо, так как, если создание объекта довольно дорого, занимает время или еще что-нибудь такое, то мы дважды(или трижды, например) сделаем одну и ту же работу по созданию объекта.
 
-[Example](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/LazyInitializedSingleton.java)
+Не подходит для многопоточности.
+**Не рекомендуется.**
 
-#### Second attempt
-We add the `synchronize` for getInstance and have:
+[Пример](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/LazyInitializedSingleton.java)
+
+#### Попытка номер два
+Учтем прошлую попытку и добавим `synchronize` для `getInstance`, теперь сигнатура выглядит как:
 `public static synchronize Singleton getInstance()`
 
-Result:
+В итоге:
 ```java
 class Singleton {
 private static Singleton instance;
@@ -71,7 +77,7 @@ return instance;
 }
 }
 ```
-or
+Или так:
 
 ```java
 public class Singleton{
@@ -88,14 +94,13 @@ public class Singleton{
 }
 ```
 
-And everything is good, except that we often use synchronization, but we want to synchronize our method once - only when we create instance. Synchronize - isn't very cost operation, but we lost our perfomance here, every time when we call `getInstance()` we have overheads, we create a critical section. 
+И это решает все наши проблемы. Все, кроме той, что пригодится нам synchronization может только на этапе создания объекта, а в итоге использовать мы ее будем всегда. В принципе, synchronize - не настолько дорогостоящая штука, но тот факт, что мы будем ее постоянно использовать, а также что она все-таки что-то да отъедает от производительности не радует. Мы уже создаем критическую секцию. Не так хорошо! Но - терпимо, к тому же synchronization по данным работает все-таки довольно шустро.
 
-But **it's good decision.**
+**Хорошее решение**
 
-[Example in code](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/ThreadSafeSingleton.java)
+[Пример](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/ThreadSafeSingleton.java)
 
-**Good.**
-#### Third attempt
+#### Попытка номер три
 ```java
 public class DoubleCheckedLockingSingleton {
 	private static volatile DoubleCheckedLockingSingleton instance;
@@ -114,23 +119,23 @@ public class DoubleCheckedLockingSingleton {
 	}
 }
 ```
-As we can see - we use double check. It's good decision, we remove problem with syncrhonize, but we use `volitaile` - and that's why this solution works only with Java > 1.5.
+Тут мы используем двойную проверку. Мы избавились от synchronization, у нас будет работать в многопоточной среде это решение, но мы используем `volitaile` - а он появился только в версиях Java > 1.5. Но сейчас все равно все пишут на старших версиях, так что это ничего страшного.
 
-Why we use volitaile.
+Но почему мы должны использовать volitaile?
 
-When we create our object, we:
-* allocate memory for object
-* initialize pointer 
-* call object constructor
+Что происходит когда мы создаем объект:
+* Мы выделяем память для этого объекта.
+* Инициализируем указатель 
+* Вызываем конструктор объекта
 
-And on very-very low probability(in some JVMs for example) we can start to use our object **before** last point in list above.
-Thats why - use volatile, just in case.
+И иногда, с *очень-очень* маленькой долей вероятности(на некоторых JVM может быть такое старых) мы можем начать использовать наш объект **ДО** того как мы дойдем до конца списка, т.е до конструктора.
+Использование же volatile предотвратит это. Опять же, я только читал, что такое возможно, но никогда не видел подтверждения.
 
-**It's good!**
+**Хорошо!**
 
-[Example](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/DoubleCheckedLockingSingleton.java)
+[Пример](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/DoubleCheckedLockingSingleton.java)
 
-#### Fourth attempt
+#### Попытка номер четыре
 ```java
 public class BillPughSingleton {
 	
@@ -146,15 +151,14 @@ public class BillPughSingleton {
 	}
 }
 ```
-Lazy  initialization, good perfomance, but we can't use it for non-static fields of class and it's hard to handle exceptions.
+Реализация Билла Пью. Используется Holder-класс.
+Ленивая инициализация, нет проблем с производительностью, но не получится вне static использовать и обрабатывать ошибки будет тяжеловато.
 
-**It's good decision.**
+**Хорошо**
 
-[Example](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/BillPughSingleton.java)
+[Пример](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/patterns/singletons/BillPughSingleton.java)
 
 
-###Summary:
-To sum up:
-* Second and third examples - it's good for use!
-* Use `final` for Singleton by default and use inheritance for it in really necessary cases.
-
+###Заключение и советы:
+* Попытки номер два и три - отличный выбор!
+* Используйте также `final` для Singleton класса по умолчанию и используйте наследования от Singleton класса только в случае крайней необходимости, так как могут возникнуть проблемы.
