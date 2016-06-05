@@ -1,18 +1,11 @@
-Welcome to the java-ex wiki!
+Вики про Java и все что рядом.
 
-In this wiki i will try to:
-* Write some interesting things for Java
-* Write exercise and solutions
-* Some different information in theory of java programming
-* Try to aggregate my knowledges about Java
-* Questions from CV`s
+Оглавление:
 
-Let's try:
-
-1. [Serialization](https://github.com/aarexer/java-ex/wiki/Serialization)
-2. Object.
-     * [Objects and references](https://github.com/aarexer/java-ex/wiki/Objects-and-references)
-     * [Object methods](https://github.com/aarexer/java-ex/wiki/Object-methods)
+1. [Сериализация](https://github.com/aarexer/java-ex/wiki/Serialization)
+2. Объекты в Java.
+     * [Объекты и ссылки](https://github.com/aarexer/java-ex/wiki/Objects-and-references)
+     * [Методы Объекта в Java](https://github.com/aarexer/java-ex/wiki/Object-methods)
 3. Patterns
      * [Singleton](https://github.com/aarexer/java-ex/wiki/Singleton)
 4. Exceptions
