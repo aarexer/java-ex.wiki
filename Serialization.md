@@ -1,20 +1,24 @@
-###Examples:
-All examples in module `code-examples` in package `serialization`.
-##Binary Serialization
-### About
-A lot of people think that serialization is quite simple - all that we do is implement `java.io.Serializable` interface.
+###Примеры кода:
+Все примеры в модуле `code-examples` пакета `serialization`.
+[Примеры](https://github.com/aarexer/java-ex/tree/master/code-examples/src/main/java/core/serialization)
+## Binary Serialization
+### Введение
+Проще всего сделать объект сериализуемым - это реализовать `java.io.Serializable` интерфейс.
+Многие же и вовсе считают, что так только и можно сделать.
 
-Yes, in simple - it's all that we need, but what about different finer points?
-How many ways are there to serialize object? One? Two?
-The right answer is - two ways! We can:
-* implements `java.io.Serializable` 
-* implements `Externalizable`
+Но нет, есть еще способы.
 
-Let's talk about it more detail!
+Мы можем:
+* реализовать `java.io.Serializable` 
+* реализовать `Externalizable`
+
+Подробнее о каждом - ниже.
 
 #### Serializable interface
-Standart serialization in Java works through Reflection API, class puzzles out for the fields and writes to the output.
-And ofcourse if we use reflection - it's not _optimal_. And another one - when we use standart serialization  we don't call constructor of the class in deserialization, we reserve memory for the class and after that all class fields fill by values from stream(input). _*We don't call constructor*_!
+Простейший и самый часто используемый вариант.
+Стандартная сериализация в java работает через Reflection API, класс раскладывается на поля, метаданные и пишется в output.
+Важно понимать, что раз мы используем  Reflection API - это _не слишком оптимально_ по части производительности. И еще важное замечание - при использовании стандартной сериализации мы **не вызываем** конструктор класса при десереализации.
+//todo deserialization
 
 And what about parent class? If our class is serializable, what about parent class? Parent class isn't serializable!
 *When we deserialize our class - we call constructor without parameters!* And we don't call constructor of class which we try to deserialize.
