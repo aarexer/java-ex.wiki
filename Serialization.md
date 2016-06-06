@@ -63,88 +63,89 @@ stream.defaultReadObject(); // default deserialization
 * Если у нас есть поле-ссылка на не Serializable класс и это поле не `null` - мы словим ошибку.
 
 #### Externalizable interface
-Another approach!
+Как мы и говорили в начале - второй подход к сериализации.
 
-Instead of `java.io.Serializable` this interface contains two methods – `writeExternal(ObjectOutput)` and `readExternal(ObjectInput)`. All logic of serialization and deserialization is here. We don't write any metadata of parent classes! 
+В отличии от `java.io.Serializable` в данном интерфейсе у нас два метода – `writeExternal(ObjectOutput)` и`readExternal(ObjectInput)`. Именно этими методами мы и сериализуем/десериализуем объект. В данном случае мы не пишем никаких метаданных! 
 
-We __only__ call implplemented method - and this method serialize out class as we want. It's very flexible way. And often we write less information than when we use first way. Cause we don't write metadata, meta information!
+Мы __только__ вызываем наши методы - и сериализуем наш класс как нам хочется. Это гибкий путь. Мы сами полностью описываем как мы будем сериализовать класс, при этом не пишем никаких метаданных.
 
-How it works?
-First of all we call default constructor. And that is why we **MUST** have public default constructor. All children should have it too.
-__After__ that on new object of our class we call methods(readExternal) and all our fields are filling data.
-If field is `transient` - it should have default value.
+Как это работает?
+Прежде всего тут мы вызываем конструктор по умолчанию. Именно поэтому мы **обязаны** его иметь. Все дочерние классы также обязаны его иметь.
+__После__ этого на новом объекте мы вызываем методы(readExternal) и все поля заполняются значениями.
+Если поле `transient` - оно обязано иметь значение по умолчанию.
 
-To sum up:
-* If we implement both interfaces - Externalizable and Serializable - the Externalizable has high priority.
-* Externalizable is more flexible.
-* Externalizable has a good gain in terms of the serialized data.
+Вывод и советы:
+* Если мы реализуем оба интерфейса - Externalizable и Serializable - то Externalizable имеет больший приоритет.
+* Externalizable более гибок.
+* Externalizable не пишем метаданные.
 
-### Remarks
-And it's important to say:
-* `Static` fields doesn't serialize in standart approach, but in theory we can(don't do it!) serialize it by Externalizable.
-* We can't deserialize `final` fields of class - cause we use consrtuctor.
-* After deserialization we __MUST__ check our object for correctness - and throw `java.io.InvalidObjectException.` if our object is wrong.
-*And we have difficulties when we want to serialzie/deserialize Singleton object.
+### Замечания
+* `Static` поля *не* сериализуются в стандартном подходе, теоретически(не делайте этого!) мы можем сериализовать их с помощью Externalizable.
+* Мы не можем десериализовать `final` поля класса  - так как мы используем конструктор.
+* После десериализации мы  __обязаны__ проверить объект на корректность - и кинуть `java.io.InvalidObjectException.` Если что-то не так.
+*Будем испытывать проблемы с serialzie/deserialize Singleton объекта.
 
 ### Serial Version UID
-Why we have private static final long serialVersionUID?
-This field contains unique id version of  serizalization class. It calculates by fields, order of field declaring, methods and etc. And if we change class state - we change this id.
-And this field writes to the serialization stream, when we deserialize our object we compare ids and if anything is wrong - throw exception. Java _strongly_ recommended to declare this field.
-It's your guarantee that all process was correct.
+Хорошо бы еще иметь private static final long serialVersionUID поле.
+В этом поле хранится уникальный id version сериализованного класса. Вычисляется из полей класса, порядком их объявления, методами и т.д. Если мы меняем класс - мы меняем и id.
+Это поле записывается в поток сериализации, при десериализации объекта мы сравниваем id и если что-то не так - кидаем exception. Java _строго_ рекомендует объявлять это поле.
+Это гарантия того, что все прошло правильно.
 
 ##XML Serialization
-### About
-We can use another serialization in java - just serialize our object in xml. 
-It's not binary serialization. How we can do it?
+### Введение
+Сериализовать можно также и в файл, например, в xml. 
+Как можно это сделать? Есть стандартная библиотека.
 ### JAXB
 Java Architecture for XML Binding.
 
-With this approach we can use XML-schema(XSD)and match our Java object with XML-documents.
-It's also known as marshalling and demarshalling processes.
-JAXB can generate XSD, validate schemes. And it's configure with Annotations.
+Здесь мы уже можем пользоваться XML-schema(XSD)и сравнивать Java объект с XML-документом.
+Также это известно как marshalling и demarshalling процесс.
+JAXB может сам сгенерить XSD. Конфигурируется все с помощью annotations.
 
-JAXB in Java SE and it's another plus.
+JAXB, как и говорилось выше, входит в стандартную библиотеку Java - и это еще один плюс!
 
-* First of all we should annotate like `@XmlRootElement` the main, root, element. We can have only one root element.
-* Secondly we should annotate accessor type - `@XmlAccessorType(XmlAccessType.____)` - replace ___ as you want, for example put - `XmlAccessType.NONE`.
+* Сначала кидаем аннотацию `@XmlRootElement` на главный элемент. У нас может быть только один root элемент.
+* После чего задаем accessor type - `@XmlAccessorType(XmlAccessType.____)` - тут заменить надо ___ на то, что надо, например - `XmlAccessType.NONE`.
 
-A little bit more information about it:
+О том, что можно подставить:
 
-* XmlAccessType.NONE - We save only annotated elements(fields).
-* XmlAccessType.FILED - We save all fields but whithout static and transient fields.
-* XmlAccessType.PROPERTY - All getters/setters pairs and annotated fields.
-* XmlAccessType.PUBLIC - All public fields and annotated fields.
+* XmlAccessType.NONE - Сохраняем только те поля, которые аннотированы.
+* XmlAccessType.FILED - Сохраняем все, кроме transient и static.
+* XmlAccessType.PROPERTY - Все getters/setters пары и аннотированные поля.
+* XmlAccessType.PUBLIC - Все public поля и аннотированные поля.
 
-I think thats all clear. Let's continue.
+Вроде все понятно. Двигаемся дальше.
 
-* After that annotate all fields which you want by `@XmlElement`.
-It's not neccessary that your field have getters and setters. Cause we use Reflection.
+* Кидаем аннтоацию`@XmlElement` на все поля, которые нам нужны.
+Необязательно, чтобы эти поля имели getters and setters, ведь мы снова используем Reflection.
 
-If we have collections - we can use XmlElementWrapper annotation.
-It's all simple and you can see examples in code.
-JAXB has a lot of annotations, which can help you to save your object as you want, for example, you can set the order of writing fields in xml and etc.
+Если у нас collections - используем XmlElementWrapper аннотацию.
+Смотрим пример кода. //todo
+JAXB включает в себя еще кучу аннотаций, которые помогут сохранить объект как нам хочется, например, задать порядок записи в xml и т.д.
 
 ##JSON Serialization
-JSON is very good choice cause it has a good syntax, a lot of libs, small size.
-In this example we would use library `GSON` .
+JSON неплохой выбор из-за отличного синтаксиса, большого количества библиотек, маленького размера.
+Для примера, возьмем библиотеку `GSON` .
 
-####Why GSON?
-* Good speed when we work with large data.
-* Wokr whithout annotatioans and metadata. We simply can say - i want this object convert to JSON.
-* We can handle order of dumping.
-* Work with `null`.
-* Simple to use and work.
+####Почему GSON?
+* Судя по тестам - отлично работает с большим объемом данных.
+* Работаем без аннотаций и метаданных.По суди мы как бы просто говорим - хочу этот объект в JSON.
+* Порядок записи контролируем.
+* Работает с `null`.
+* Довольно просто использовать.
 
-####How we can configure it?
-We should create `GSON Builder`:
+####Как использовать?
+Сначала создаем `GSON Builder`:
 ```java
 Gson gsonBuilder = new GsonBuilder().setPrettyPrinting().create();
 ```
-When we build our Gson parser - we can call another methods like:
+Когда мы создаем наш Gson парсер - можем также вызвать еще методы для дополнительных возможностей, например:
 * excludeFieldsWithModifiers()
 * setDateFormat()
 
-and etc.
+и так далее.
 
-It's very good choice, simple and powerful, without annotatioans and metadata.
-Just try it.
+Отличный выбор, простой и мощный, без метаданных и аннотаций.
+Все собираем методами, отсюда - все прозрачно и ясно.
+
+//todo код
