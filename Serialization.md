@@ -20,30 +20,32 @@
 Важно понимать, что раз мы используем  Reflection API - это _не слишком оптимально_ по части производительности. И еще важное замечание - при использовании стандартной сериализации мы **не вызываем** конструктор класса при десереализации.
 //todo deserialization
 
-And what about parent class? If our class is serializable, what about parent class? Parent class isn't serializable!
-*When we deserialize our class - we call constructor without parameters!* And we don't call constructor of class which we try to deserialize.
-If we haven't got this constructor - we catch an error.
-After our example in code - we have class with parameter `i` which we recieve after deserialization and other parameters create default constructor.
+Теперь рассмотрим такой случай. У нас есть класс у которого также есть супер-класс родитель. Наш класс - serializable, будет ли родитель serializable? Нет, не будет!
+Тогда как будет работать при дессериализации?
+*Когда мы попытаемся дессериализовать наш класс - Мы вызовем конструктор супер класса без параметров!* Сам же конструктор дессериализуемого класса не вызовется.
+Если у супер класса нет такого конструктора - мы поймаем ошибку.
+//todo
 
-And another one interesting moment:
-We implement Serializable interface and put two methods to our class:
+Еще один интересный момент:
+Если мы реализуем Serializable интерфейс и в класс добавим методы:
 ```java
  private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException;
  private void writeObject(java.io.ObjectOutputStream stream) throws IOException;
  private void readObjectNoData() throws ObjectStreamException;
 ```
 
-And when we serialize our object - java calls these methods! But we should implement these methods only if we want  special handling during the serialization and deserialization process.
+И когда мы попытаемся сериазовать объект - java вызовет эти методы! И будет писать/читать в поток уже с помощью них, поэтому использовать эти методы надо только в случае, если нам необходимо четко и гибко контроллировать весь процесс сериализации/дессериализации. При этом обязательно вызывайте default-методы, которые обеспечат стандартную сериализацию, а потом уже вносите какие-то свои изменения.
 
-In writeObject, for example:
+В writeObject, например:
 ```java
 private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
 stream.defaultWriteObject(); // default serialization
 //our special serialization
 }
 ```
+Аналогично и тут:
 
-In readObject, for example:
+В readObject, например:
 ```java
 private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException {
 stream.defaultReadObject(); // default deserialization
@@ -51,14 +53,14 @@ stream.defaultReadObject(); // default deserialization
 }
 ```
 
-To sum up:
-* If our parent class is Serializable - all children are serializable.
-* If child class is Serializable, but parent isn't - parent's fileds initialize by default constructor.
-* `java.io.Serializable` - is a mark, label, all classes which we want to serialize should implement it.
-* We can use special handling during serialization and deserialization - just implement special methods in class.
-* In Serialization process: our class metadata, parent metadata, patent data , our class data.
-* In Deserialization process: parent metadata, our class metadata, our class data, parent data.
-* If we have non-Serializable field in class and this field isn't `null` - we have a problem and exception.
+Выводы и советы:
+* Если родительский класс -  Serializable - все дочерние классы - serializable.
+* Если дочерний класс Serializable, но родительский нет - поля родительского класса заполнятся как в дефолтном конструкторе.
+* `java.io.Serializable` - это как бы метка, что класс у нас сериализуемый.
+* Процессом serialization and deserialization можно управлять добавив специальные методы в класс.
+* При Serialization порядок записи: метаданные класса, метаданные родителя, данные родителя , данные класса.
+* При Deserialization порядок записи: метаданные родителя, метаданные класса, данные класса, данные родителя.
+* Если у нас есть поле-ссылка на не Serializable класс и это поле не `null` - мы словим ошибку.
 
 #### Externalizable interface
 Another approach!
