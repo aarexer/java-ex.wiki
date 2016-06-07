@@ -15,4 +15,19 @@
 Мы можем улучшить ее. так как если у нас, например, массив почти отсортирован, то нам нет смысла ждать все n итераций. Для этого можно завести счетчик swap-ов(или обычный boolean флаг), т.е счетчик перестановок - который будет сигнализировать о том, были ли во время итерации "всплытия", если нет, то массив уже отсортирован, а значит можно выходить из цикла.
 
 ### Пример кода
-[Примеры кода](https://github.com/aarexer/java-ex/blob/master/algoritms/src/main/java/sorting/BubbleSort.java)
+```java
+    public static void bubbleSort(int[] arr) {
+        int len = arr.length;
+        for (int i = 0; i < len - 1; i++) {
+            for (int j = 0; j < len - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int tmp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = tmp;
+                }
+            }
+        }
+    }
+```
+
+[Остальные примеры и реализации](https://github.com/aarexer/java-ex/blob/master/algoritms/src/main/java/sorting/BubbleSort.java)
