@@ -1,56 +1,55 @@
-###About
-Sometimes i go to the inteview and always have questions about Exceptions and its handling.
-That's why i want to gather all my minds and thoughts about this theme.
-
-And let's start.
+###Введение
+Часто на собеседованиях спрашивают про Exceptions и их обработку.
+Поэтому решил написать про это.
 
 ### Exceptions
-We always hear about Exceptions, but what Exception is?
-In simple words - Exception is a signal about non-standard situations. But itsn't extraordinary or outstanding things.
-And it's different situations - we can't close file, delete something or another.
-As we can see below, we have super class - `java.lang.Throwable` and two successors - `java.lang.Exception` and `java.lang.Error`
+Очень распространенная штука это - Exceptions, но что это такое?
+На пальцах - Exception это сигнал о нестандартной ситуации.
+Например - мы не можем закрыть файл или удалить что-то, не хватает памяти и т.д
+Ниже мы видим иерархию исключений, корень - `java.lang.Throwable` и два класса - `java.lang.Exception` и `java.lang.Error`
 
 ![](http://docs.oracle.com/javase/tutorial/figures/essential/exceptions-throwable.gif)
 
-And `java.lang.Exception` is a super class for `java.lang.RuntimeException`
-`java.lang.Throwable` and `java.lang.Exception`is checked exception, `java.lang.RuntimeException` and `java.lang.Error` is unchecked.
-Checked exceptions are checked by the compiler at compile time.
+Ну а `java.lang.Exception` это super class для `java.lang.RuntimeException`
+`java.lang.Throwable` и `java.lang.Exception`это так называемые checked exceptions(Проверяемые), `java.lang.RuntimeException` и `java.lang.Error` это unchecked.
+Checked exceptions проверяются компилятором в compile time. И их мы обязаны обработать. В то время как RE(Runtime Exceptions) мы не обязаны явно перехватывать и обрабатывать, ну на то они и runtime:)
 
-We can catch exceptions. And we can catch all kinds of Exceptions.
+Мы также можем перехватывать исключения. И перехватывать мы можем все виды исключений.
 
-But first of all, let's answer the question - what's the difference between Error and Exception?
+Но тогда зачем нам столько видов исключений? Давайте подумаем - какая разница между Error и Exception?
 
 ### Error vs Exception
-As for me, i think that Error - is more serious situation than Exception. If we can't create objects because we havn't memory, we call nonexistent method - it's `Error`.
-But if we can't close file, or can't convert String to Interger - it's a situation after which we **can** continue our application, we can handle it(for example - ask the user to enter the number again) - it's `java.lang.Exception`.
+Error - это более серьезная ситуация, нежели Exception. Т.е если происходит что-то такое, что мы либо не можем исправить, либо это крайне сложно починить, например, у нас закончилась память или мы вызываем несуществующий метод - это вот `Error`. Т.е непросто исключительная ситуация - а прямо рядом с паникой:)
+Но если мы не можем закрыть файл, мы делаем какой-нибудь запрос, не можем строку к число преобразовать - это ситуации, после которых мы **можем** продолжить работать, мы можем перехватить это, обработать(например - попросить пользователя ввести еще раз число) - это `java.lang.Exception`.
 
-As you can see we have - *logical separation*.
+Т.е разница - в *логическом разделении*.
 
 ### Exceptions, more
-We have two Exceptions - `java.lang.Exception` and `java.lang.RuntimeException`. RuntimeException - it's Exception which we have in Runtime, when we work with our application.
+Теперь посмотрим глубже на Exceptions - `java.lang.Exception` and `java.lang.RuntimeException`. RuntimeException - это исключения падающие в Runtime, т.е когда мы уже работаем с нашим приложением.
 
-Exceprions - is a class, and that's why we can put to the our exceptions parameters and methods, our logic, if we want. We should remember that it's expensive - create a lot of exceptions, we should throw it only when we really need.
+Надо понимать, что Exceprions - это class, т.е мы туда можем положить свою логику, методы и переменные, если надо. Однако кидать исключения - довольно дорогая операция, поэтому не надо просто так разбрасываться ими.
+
+Когда что кидать?
 
 * java.lang.Exception
-For example, when we have wrong data - we can't do anything except say: `Man! Something wrong!` - And that's why in situations like this we have java.lang.Exception.
-We should check this exception - it's necessarily. If we don't handle this type of exceptions - we can't compile our program.
+Это ситуации, которые нам не подконтрольны, т.е не смогли закрыть файл, не смогли дессериализовать класс - мы ничего не можем сделать, но можем отреагировать.
+Опять же мы обязаны такие исключения обрабатывать. Либо прокидывать вверх с помощью throws, в сигнатуру метода. Метод может декларировать сколько угодно исключений.
 
 * java.lang.RuntimeException
-It's developer error. When we devide on zero or have null pointer - it's our error, and we have exception in runtime.
-We can skip handling this type of exceptions because we do not expect an error.
-But we can catch it.
+А вот тут уже - это наши ошибки, ошибки разработчика скорее. Т.е обращаемся к null, делим на ноль где-то и прочее.
+Мы можем эти ошибки перехватывать, а можем пропускать. Ловить такие ошибки постоянно - не совсем правильно наверное, так как мы можем так и не понять причину ошибок и падений.
 
 * java.lang.Error
-Ir's critical errors after which we can't continue our job, for example, we havn't enough memory.
-But we can catch it, if we know what we want to do with this situation.
+Критические ошибки, после которых мы не можем или с трудом можем продолжать работу.
+Как и все остальные - мы можем такие ошибки ловить, но зачем? Ловить их можно только в случае, если мы можем или знаем как нам поступить в таких ситуациях.
 
-We can throw any exception which we want. 
+Кидать мы можем тоже любые исключения.
 
 ### How to handle
-We can catch exceptions by try/catch/finally.
+Ловить и обрабатывать ошибки - try/catch/finally.
 
-And we should think how to arrange the catch blocks.
-If we have method which can throw IOException and Exception, and we write smth like this:
+Расположение catch blocks - важно.
+Пусть у нас метод бросает IOException и Exception, мы пишем что-то типа такого:
 ```java
 try {
 method();
@@ -58,19 +57,20 @@ method();
 catch (IOException e) {//do some logic 2}
 ```
 
-We can't reach the IOException handling, because we have more common catch block above.
-Think about it.
+И видим, что IOException обработка недостижима, мы более широкий фильтр "отлова" установили выше.
 
-In some cases, when we want to catch **all** exceptions from method - we can write:
+Это похоже на то, как мы используем сито. Есть более широкие, есть уже. Так вот, если установить выше всех узкое сито - до низу почти ничего не дойдет, ведь мы все перехватим выше. Принцип ясен.
+
+Отсюда понятно, что если нам надо перехватить прямо вот **все**, то надо ловить Throwable:
 ```java
 try {
 method();
 } catch (Throwable t) {//do some logic 1}
 ```
 
-But we catch RE and Errors too!
+Отметим, что в таком подходе мы ловим и RE, и Error!
 
-For example try to catch RE:
+Ловим RE:
 ```java
 try {
    String numberAsString = "one";
@@ -80,7 +80,7 @@ try {
     }
 ```
 
-And let's catch Error:
+Ловим Error:
 
 ```java
         try {
@@ -93,11 +93,15 @@ And let's catch Error:
     }
 ```
 
-It's helpful to have your own Exceptions. For example, we have method2() and this method can throw 3 different Exception. If we have our hierarchy - we simply write 3 catch block for each exception. if we havn't this - we have one catch block with Exception signature where we catch our exceptions and try to understand wtf.
+Все вроде бы ясно и понятно. Теперь вот еще что.
 
-If our exception interrupt thread  we can use `Thread.UncaughtExceptionHandler`.
+Полезно иногда иметь свою иерархию Exceptions. Например, у нас есть method2() и он кидает целых 3 разных Exception-а. Имея свою иерархию мы просто пишем 3 catch block-а на каждое исключение и обрабатываем как нам надо. Без этого у нас был бы только один catch block с перехватом Exception, где мы уже будем понимать что мы вообще перехватили и как это обрабатывать. 
 
-And be carefull with handling!
+Идем дальше.
+
+А что если наше исключение прерывает поток(interrupt thread) - все просто используем `Thread.UncaughtExceptionHandler`.
+
+И еще раз! Аккуратнее с обработкой исключений.
 ```java
 public static void main(String[] args){
         try {
@@ -118,13 +122,13 @@ public static void main(String[] args){
     }
 ```
 
-After this code we have "1" on output!
+Видим на выходе "1"!
 
-####To sum up
-* Use checked exceptions if we know that in this case we can have error.
-* Use unchecked exceptions if error - is our mistake.
-* Try to have your own exceptions with messages.
-* Always use finally, if you work with resources and try to use try-with-resources
-* We can throw our exception by `throw`
-* We can show that the method can throw an exception by `throws`
-* All checked exceptions must be explicitly caught with a catch block.
+####Вывод
+* Используем обрабатываемые исключения в случае, когда мы понимаем, что тут может быть ошибка.
+* Не обрабатываемое исключение - если это наша ошибка.
+* Полезно иметь свою иерархию исключений.
+* Используйте finally, если работаете с ресурсами и try-with-resources
+* Кидаем исключения с помощью `throw`
+* Поднять исключение в метод -  `throws`
+* Все проверяемые исключения обязаны быть отловлены!
