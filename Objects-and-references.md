@@ -1,53 +1,57 @@
-There is some information about objects and references in Java which i know. Try to sum up.
+Попробую суммировать все, что знаю про ссылки и объекты в Java
 
-###What we know about this theme?
-First of all as we can read in Java specification:
+###Ссылки и объекты
+Прежде всего обратимся к Java-doc:
 >An object is a class instance or an array.
 >
 >The reference values (often just references) are pointers to these objects, and a special null reference, which refers to no object.
 
-There several types of references we have in Java:
+Ссылки крайне важны в контексте сборки мусора, т.е при работе GC. Да, GC сам парень умный и разбирается когда, где и что удалять без нас. Но мы же должны как-то влиять на его решения? Чтобы помочь ему в Java имеется несколько типов ссылок.
+
+В Java есть несколько типов ссылок:
 * strong reference
 * soft reference
 * weak reference
 * phantom reference
 
-When we use `new` - we use `strong` references.
-Another references in `java.lang.ref` .
+Разберем подробнее их.
 
-Objects created through SoftReference, will be collected if the JVM requires memory. That is, there is a guarantee that all the soft reference objects will be collected before the JVM will throw an OutOfMemoryError. SoftReference often used for caches that require more memory.
+Всегда, когда мы пишем `new` - мы создаем `strong` reference. Объект не может быть удален GC до тех пор, пока у него есть хотя бы одна strong ссылка.
 
-WeakReference does not save an object from the finalization, even if there is enough free memory. Once the object is not to remain soft and strong links, it can be finalized. Used for caches and to create a chain of interconnected objects.
+Остальные ссылки в пакете `java.lang.ref` .
 
-Objects created through PhantomReference, destroyed when the GC is determined that the object references are released. This type of link is used as an alternative to finalize (for more flexible resource release).
+Объекты созданные с SoftReference будут уничтожены GC в случае, если JVM требует память. Все soft references объекты будут собраны GC перед(до того как) JVM кинет OutOfMemoryError. SoftReference используются для кэшей, но я их никогда не использовал, если вдруг придется - допишу.
 
-###What we can do with strong references?
-* Assignment.
-* Access to the object fields
-* Calling methods
-* Operation typecast
-* String concatenation ('+' operator)
-* Checking belonging to a particular type - the instanceof operator
-* Comparison operators links - '==' and '=!'
-* Conditional operator ? :
+WeakReference могут быть удалены GC когда он посчитает нужным, при этом не важно, будет ли достаточно памяти или нет. Т.е когда на объект нет soft и strong ссылок - он **может** быть финализирован(finalize), удален GC.
 
-##### Assignment
-Every object has a counter of own references. When we assignn new reference on object - we increase the counter. When we replace reference to the another object or assign `null` - we decrease counter. When object doesn't has any references - it is available for garbage collection.
-And object type is controlled by reference. This is done at `compile time`.
+Объекты созданные через PhantomReference, Если на объект есть только фантомная ссылка, то будет выполнена попытка утилизации данного объекта при сборке мусора. Сам объект при этом не будет удален из памяти до тех пор, пока на него существует фантомная ссылка или данная фантомная ссылка не очищена с помощью вызова метода clear(). 
 
-Next interesting moment is `String concatenation`.
-##### String concatenation
-Concat operator requires that at least one operand should be String. If it's true - operator converts the second operand by `toString()` method(if the reference is `null` or toString() returns `null` - we work with String `"null"`) and after that we create new String object with result of concatination.
+###Рассмотрим strong references.
+* Присваивание.
+* Доступ к полям объекта
+* Вызов методов
+* Приведение типа
+* Конкатенация строк ('+' operator)
+* Проверка на принадлежность к типу - the instanceof operator
+* Сравнение - '==' and '=!'
+* условный оператор ? :
+
+##### Присваивание
+У каждого объекта есть счетчик строгих ссылок . Когда на объект появляется еще одна ссылка - счетчик увеличивается. Когда мы убираем ссылку с объекта или присваиваем `null` - счетчик уменьшается. Если объект не имеет ссылок - он становится доступным для GC.
+Тип объекта контролируется по ссылке. Контроль происходит в `compile time`.
+
+##### String concatenation(Конкатенация)
+Оператор конкатенации строк требует, чтобы хотя бы один операнд был строкой(String). Если это так - второй операнд конвертится к строке благодаря `toString()` методу(если ссылка `null` или toString() возвращает `null` - будем работать со строкой `"null"`) и после этого мы создаем новый объект String с результатом конкатенации.
 
 ##### Instanceof operator
-It's very important operator for detecting type of Object. If we have `variable = null` - the result of `variable instance of Type` will be `false`. And another important moment -  `childObjectClass instanceof parentObjectClass` will be `true`. Cause instanceOf - it's a inheritance `is a`.
+Оператор, который позволяет определить тип Object. Если у нас `variable = null` -результат `variable instance of Type` будет всегда `false`. Важный момент -  `childObjectClass instanceof parentObjectClass` будет `true`. Потому что instanceOf - это наследование `is a`(является).
 
-##### Comparison
-Only thing which you should know - that if objects which we try to compare have another types - one operand must be present to another, otherwise we can't compile this code.
+##### Сравнение
+Если сравниваемые объекты разных типов, то один из них должен иметь возможность приведения к другому, otherwise we иначе такой код не скомпилируется.
 
-##### References in methods
-When we call method we copy object reference;
-That's why we have two links in //2. And we can change our object in method - cause we have reference to him.
+##### Ссылки в методах
+Когда мы вызываем метод и передаем ему туда ссылку - мы копируем значение ссылки, область памяти ссылки;
+Поэтому в //2 у нас две ссылки. И мы можем изменить объект в методе - так как у нас есть ссылка на него.
 ```java
 class Example {
 
@@ -66,7 +70,5 @@ int x;
 }
 }
 ```
-Be careful with it.
-If we have final in method - we simply can't change our reference, we can't assign another object for this ref.
-But we still can change our object!
 
+Если у нас `final` в методе - то мы просто не можем присвоить этой ссылке другой объект, но сам объект по этой ссылке мы изменить можем.
