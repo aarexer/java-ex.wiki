@@ -1,10 +1,9 @@
-##About
-Class Object is the root of the class hierarchy. Every class has Object as a superclass. All objects, **including arrays**, implement the methods of this class.
+##Введение
+Класс Object является корнем в иерархии классов в Java. Все объекты, **включая массивы**, наследуют методы Object.
 
-But what emthods? Let's try to understand:
+Что за методы?
 
-Methods: 
-`Object` in Java has:
+Методы Object-а: 
 * `.toString()`
 * `.clone()`
 * `.hashCode()`
@@ -15,75 +14,74 @@ Methods:
 * `.finalize()`
 * `.getClass()`
 
-But what each method do? And why these so important?
+Подробнее о каждом.
 ### toString
-Ofcourse, we want to have string representation of our object, that's why we have toString() in every object. 
+Зачем метод нужен - понятно. Строковое представление объекта, также участвует в конкатенации.
 ```java
 public String toString() {
     return getClass().getName() + "@" + Integer.toHexString(hashCode());
 }
 ```
-As we can see by default string representation has name of the class and it's hashCode in hexademical representation ,separated by "@".
-If it's necessary - we can override this method as we want. For example if we have class Person with name and age fields - we can write toString which return String with name and age.
-When we try to print our class - we use toString too.
+По умолчанию он включает имя класса и hashCode в hexademical представлении , разделенные "@".
+Мы можем переопределить этот метод. 
 
-In JavaDoc it's recommended that all subclasses override this method
+В JavaDoc рекомендуется этот метод переопределять.
 
-### finalize
-When finalize is called?
+### finalize()
+Когда вызывается finalize?
 
-As we can see from docs:
+обратимся к JavaDoc
 >Called by the garbage collector on an object when garbage collection determines that there are no more references to the object.
 
-And after this some of developers think that we can use it for cleaning data. For example, closing resources and smth like that. But it's **wrong**.
+Может показаться, что это отличный метод, в который хорошо поместить закрытие ресурсов и прочее, что нужно освобождать/удалять при уничтожении класса. Но это **неправильно**.
 
-First of all - we havn't got any guarentees that this method will be called. For example, we have forgotten refeferance for our object.
-And in some cases this method will not be called at all! If our application stops, for example.
+И прежде всего потому что у нас нет **НИКАКИХ** гарантий, что этот метод вообще вызовется. Например, у нас где-то в коде есть забытая ссылка на объект, и все - мы про ссылку ничего не знаем, она существует и GC не будет удалять этот объект. А в некоторых случаях этот метод вообще не вызовется! Например, если наше приложение вдруг упадет или мы его остановим.
 
-And another **wrong** thought - that if the finalize method lock GC thread - Garbage Collector can't work.
-It's **wrong**.
+Еще одно **заблуждение**  - если мы в finalize() методе повесим процесс(ведь GC работает в фоне), то и наш GC перестанет работать.
+Это тоже **не верно**. 
 
-First of all:
-The GC doesn't call `finalize()` method directly, GC adds corresponding objects to the list, and calls static method ` java.lang.ref.Finalizer.register(Object)`.
-Finalizer class object is a reference to the object for which it is necessary to call finalize (), and stores a reference to the next and previous `Finalizer`, forming a doubly linked list.
-The `finalize()` call happens in a separate thread «Finalizer» (`java.lang.ref.Finalizer.FinalizerThread`), which is created when you run the virtual machine (or rather in the static section Startup Finalizer class). `finalize()` method called sequentially in the order in which were added to the list by the garbage collector. Accordingly, if any `finalize ()` will hang he will hang stream «Finalizer», but not the garbage collector. This means in particular that the objects do not have a method `finalize()`(have an empty method), will be properly disposed of, but have to be added to the queue until the droop flow «Finalizer», completes the application or run out of memory.
+А вот почему:
+Наш GC не вызывает `finalize()` напрямую, а добавляет объекты в список, вызывая `java.lang.ref.Finalizer.register(Object)`. Объект класса Finalizer представляет собой ссылку на объект, для которого надо вызвать finalize(), и хранит ссылки на следующий и предыдущий Finalizer, формируя двусвязный список.
+Вызов же finalize() происходит в отдельном потоке `java.lang.ref.Finalizer.FinalizerThread`, вызовы finalize идут последовательно так, как добавлялись. Поэтому, если finalize зависает - виснет именно FinalizerThread, если объекты не имеют finalize(он пустой), то они будут и дальше удаляться, если же нет - то добавляются в список и ждут, пока все не отвиснет или не упадет окончательно, либо мы вообще не закроем наше приложение.
 
-Implementation of this method from openJDK:
+Как выглядит finalize() в openJDK:
 ```java
 protected void finalize() throws Throwable { }
 ```
+Не рекомендуется его переопределять и пихать туда какую-то логику, насколько я смог найти информацию об этом.
+Но в очень редких случаях - этот метод может помочь.
+Например, у нас объект с Weak/Soft References и мы работаем с реально большим файлом. В какой-то момент нам не хватает памяти и GC начинает вычищать объекты по нашим ссылкам и убирает наш объект, но мы **ОБЯЗАНЫ** закрыть наш файловый дескриптор. И вот в таком случае - переопределение метода поможет нам.
+Но вместо такого можно использовать `PhantomReference `.
 
-But overriding this method in some cases is good. For example, if we have an object with Weak/Soft References and work with big file. If we havn't memory - we do not mind that gc destroy our object, but we **must** to close file. And in this case - it's good approach, i think.
-And we can use `PhantomReference ` instead of finalize()!
+В заключении: Лучше наверное не переопределять этот метод, так как больше проблем, чем пользы от него может быть в обычных случаях.
 
-To sum up: Don't use it whithout really *BIG* necessity.
+### getClass()
+Возвращает класс объекта.
 
-### getClass
-Returns the runtime class of this Object.
-
-How it looks?
+Выглядит как:
 ```java
 public final native Class<?> getClass();
 ```
 
-It's usefull for java reflection.
+Используется для Reflection API.
 
-### hashCode
-Ofcourse all of us know that `hashCode()` returns a hash code value for the object.
-And as we can see - it's a native method.
+### hashCode()
+Ясно из названия, что `hashCode()` вернет нам hash code объекта.
+В Oracle JDK - это native method.
 
 ```java
  public native int hashCode();
 ```
 
-Why we need this method?Why we need to use hash code in Java?
-And that's why - hash code is very important thing for compare objects!
-If two Objects have a different hash codes - it's a flag, that we have two different objects!
-But if we have two Objects with same hash codes - it doesn't mean that we have two equal objects.
-This situation - when we have different objects with the same hash codes - named as `collision`.
+Метод крайне важный и часто используемый. Используется он и в сравнении объектов, и в работе с hash- таблицами(мапами).
 
-But!
-If we write something like:
+Важно понимать:
+Если два Objects имеют разные hash code - это значит, что у нас разные объекты!
+Однако если у двух Objects одинаковые hash code - это вовсе не означает еще, что это один и тот же объект.
+Такая ситуация - когда разные объекты имеют одинаковые hash code - называется `collision` или коллизией.
+
+Но!
+Напишем вот такое:
 ```java
 class A {
    private int a;
@@ -96,12 +94,9 @@ print(new A(4).hashCode());
 print(new A(4).hashCode());
 ```
 
-We would have different hash codes. Why? Cause we should override the standart `hashCode()` method, otherwise - when we call hashCode() - we call native method, from `Object` not from our class.
+И получим, что два объекта с одинаковыми полями имеют разный hash code. Почему? Потому что мы не переопределили  `hashCode()` метод, вызвав  native method из `Object`, который сигнализирует нам, о том, что у нас два разных объекта, что вполне логично.
 
-And it's interesting to know, that Integer and another Number classes return there wrapped value.
-And Maps use hash codes, it's very important part of map working.
-
-To sum up: Very important method, need for equals, maps and etc.
+Важно знать также, что Integer и типы обертки возвращают в качестве hash code свое значение.
 
 ### equals
 //todo
