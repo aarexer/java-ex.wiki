@@ -6,6 +6,7 @@
 
 Оглавление:
 
+0. [Как писать](https://github.com/aarexer/java-ex/wiki/Code-style)
 1. [Сериализация](https://github.com/aarexer/java-ex/wiki/Serialization)
 2. Объекты в Java.
      * [Объекты и ссылки](https://github.com/aarexer/java-ex/wiki/Objects-and-references)
