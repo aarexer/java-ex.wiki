@@ -14,3 +14,4 @@
      * [Singleton](https://github.com/aarexer/java-ex/wiki/Singleton)
 4. Exceptions
      * [Exceptions](https://github.com/aarexer/java-ex/wiki/Exceptions)
+5. [Алгоритмы](https://github.com/aarexer/java-ex/wiki/Algorithms)
