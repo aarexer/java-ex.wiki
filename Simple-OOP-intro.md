@@ -86,3 +86,32 @@ Java у нас все-таки ООП ЯП, а значит какое-ника�
 
 Это уже во время исполнения приложения jvm умеет искать подходящую реализацию, дочернего или родительского класса и вызывает ее.
 Именно поэтому пример в разделе полиморфизма с разными типами ссылок на один и тот же объект давали такой результат.
+
+Пример:
+```java
+public class PExample {
+    public static void main(String[] args) {
+        User user = new Admin();
+        use(user);
+    }
+
+    public static void use(User user) {
+        user.test();
+    }
+}
+
+class User {
+    public void test() {
+        System.out.println("User invoke test");
+    }
+}
+
+class Admin extends User {
+    @Override
+    public void test() {
+        System.out.println("Admin invoke test");
+    }
+}
+```
+
+Вызовется именно метод Admin-а, и выведет на консоль: Admin invoke test.
