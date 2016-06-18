@@ -21,4 +21,13 @@ List<Object> objects = strings; //wrong!
 
 Есть еще ограничения super. Если у нас коллекция - это Consumer.
 Коллекция потребляет данные, т.е мы туда что-то записываем.
-//todo example
+Тогда можно написать так:
+```java
+
+    static void putAnimalToCollection(List<? super Animal> list) {
+        list.add(new Cat("Kitty"));
+        list.add(new Dog("Doggerman"));
+    }
+```
+
+Мы можем только писать туда, но не забирать оттуда данные. 
