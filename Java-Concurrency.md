@@ -224,4 +224,11 @@ thread.interrupt();
 
 Пример: [Example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/samples/concurrency/ThreadInterruptWhileSleep.java)
 
-
+To sum up:
+* `interrupt()` выставляет флаг прерывания потока, если он был в состоянии `BLOCKED` или `WAITING` - то кинется `InterruptedException`
+* `isINterrupted()` - проверит флаг
+* `static interrupted()` - проверит состояние флага у потока и сбросит флаг. Это если мы вызываем `interrupted()` дважды подряд, тогда второй вызов вернет false.
+* обязательно проверяем состояние потока в нем, иначе не остановим его.
+* Не использовать `stop()`.
+* Не использовать какие-то свои флаги, так как в состояниях BLOCKED` или `WAITING` не дойдем до его проверки.
+* Поймав `InterruptedException` - думаем, что делать, хорошей идеей будет вызывать `interrupt()` у текущего потока, так как мы его разбудили InterruptedException, а теперь - выставляем флаг.
