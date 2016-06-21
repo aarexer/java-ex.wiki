@@ -136,4 +136,92 @@ Join заставляет дождаться завершения потока �
 
 Видим, что пока не завершится поток te1 - дальше ничего не происходит, ни в Main-thread, ни в te2.
 
+### Остановка по требованию
+А теперь рассмотрим как же остановить поток.
+
+Да, есть метод `stop()` - но он помечен как **depreacated** и настоятельно рекомендуется его не использовать.
+
+Почему?
+Да потому, что так делать опасно. Пусть мы в потоке пишем в БД какие-то данные. Или же работаем с каким-нибудь файлом или сетью. И тут - резкий стоп. Т.е поток сразу все бросает и оставляет какие-то ресурсы, состояния объектов, с которыми работал такой поток может быть не валидным. Поэтому - **не используйте stop**.
+
+Тогда как быть?
+
+Случай 1 - работаем со своим флагом.
+Заводим флажок, оборачиваем все в цикл и работаем, пока флаг - false.
+'''java
+class MyThread extends Thread {
+private volatile boolean  stopFlag = false;
+@Override 
+public void run() {
+while(!stopFlag) {
+/*work here*/
+}
+}
+}
+
+//bla bla
+MyThrad thread = new MyThread();
+thread.setStopFlag(true);
+'''
+
+Пример - [Example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/samples/concurrency/ThreadWithFlag.java)
+
+Тут кинется исключения, но об этом - ниже.
+
+Примерно также работает и второй случай - это через `Thread.currentThread.isInterrupted())`:
+```java
+class MyThread extends Thread {
+@Override 
+public void run() {
+while(!Thread.currentThread.isInterrupted())) {
+/*work here*/
+}
+}
+}
+
+//bla bla
+MyThrad thread = new MyThread();
+thread.interrupt();
+```
+
+То же самое, что и первый способ, но используя реализацию в Java этого.
+
+Пример - [Example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/samples/concurrency/ThreadInterruptExample.java)
+
+Но надо помнить - вы должны где-то проверять поток на остановку!
+Если сделать как:
+```java
+class MyThread extends Thread {
+@Override 
+public void run() {
+/*work here*/
+}
+}
+
+//bla bla
+MyThrad thread = new MyThread();
+thread.interrupt();
+```
+**Поток не остановится!**
+
+Пример - [Example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/samples/concurrency/ThreadWithoutInterruptCheck.java)
+
+
+Ну вроде понятно как с этим работать.
+Однако не все так просто.
+
+Ведь есть блокирующие операции:
+* sleep()
+* join()
+* wait()
+* чтение чего-либо
+
+В этим моменты(когда, например, поток спит) - мы не проверяем флаг. А значит и не останавливаем поток.
+Пусть поток спит. В этом время мы делаем `interrupt()`. Что произойдет?
+А произойдет вот что: в нашем потоке после interrupt() кинется исключение(помните, что мы оборачиваем все блокирующие вызовы try-catch?), мы его перехватим(или поднимем выше) и будем уже думать, что делать(закрывать ресурсы, выходить из потока и т.д). *Обратите внимание на try/catch блок!*
+
+И такое будет работать **только** при использовании Java `interrupt()`, со своим флагом такое уже не сработает - дело в реализации `interrupt()`.
+
+Пример: [Example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/samples/concurrency/ThreadInterruptWhileSleep.java)
+
 
