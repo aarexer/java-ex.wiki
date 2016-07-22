@@ -1,1 +1,1 @@
-Aleksandr Kuchuk JBook
+JBook by Aleksandr Kuchuk
