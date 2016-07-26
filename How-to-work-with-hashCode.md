@@ -32,6 +32,7 @@ return 14;
 
 
 Пример переопределения hashCode: [Example of overriding](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/good/overriding/CarKey.java#L31-L40)
+
 Как советует Блох переопределять hashCode: [Example of overriding](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/good/overriding/Person.java#L42-L53)
 
 Правила Блоха:
