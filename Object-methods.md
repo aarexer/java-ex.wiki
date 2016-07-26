@@ -27,7 +27,7 @@ public String toString() {
 
 В JavaDoc рекомендуется этот метод переопределять.
 
-[toString](https://github.com/aarexer/java-ex/wiki/How-to-work-with-toString)
+Подробнее про: [toString](https://github.com/aarexer/java-ex/wiki/How-to-work-with-toString)
 
 ### finalize()
 Когда вызывается finalize?
