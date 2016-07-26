@@ -103,4 +103,4 @@ print(new A(4).hashCode());
 Подробнее про hashCode: [HashCode](https://github.com/aarexer/java-ex/wiki/How-to-work-with-hashCode)
 
 ### equals
-//todo
+Подробнее про [toString](https://github.com/aarexer/java-ex/wiki/How-to-work-with-toString)
