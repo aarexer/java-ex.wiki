@@ -27,6 +27,8 @@ public String toString() {
 
 В JavaDoc рекомендуется этот метод переопределять.
 
+[toString](https://github.com/aarexer/java-ex/wiki/How-to-work-with-toString)
+
 ### finalize()
 Когда вызывается finalize?
 
@@ -97,6 +99,8 @@ print(new A(4).hashCode());
 И получим, что два объекта с одинаковыми полями имеют разный hash code. Почему? Потому что мы не переопределили  `hashCode()` метод, вызвав  native method из `Object`, который сигнализирует нам, о том, что у нас два разных объекта, что вполне логично.
 
 Важно знать также, что Integer и типы обертки возвращают в качестве hash code свое значение.
+
+Подробнее про hashCode: [HashCode](https://github.com/aarexer/java-ex/wiki/How-to-work-with-hashCode)
 
 ### equals
 //todo
