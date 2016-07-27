@@ -1,6 +1,6 @@
 ## Введение
 Зачем нужны Generics?
-
+//todo
 ## Generics
 
 
