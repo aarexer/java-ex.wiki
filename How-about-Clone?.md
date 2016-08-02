@@ -28,6 +28,7 @@ protected Object clone() throws CloneNotSupportedException
 ### Как такого избежать?
 Избежать можно вот как: воспользоваться конструктором копирования.
 Т.е сначала вызвать `clone` супер класса, а после уже работать с такими опасными полями.
+
 [Example of clone](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/good/overriding/clone/PersonToCloneBetter.java#L14-L20)
 
 Отметим, что клонирование таким способом **НЕ** работает, если поле помечено как `final`.
@@ -39,4 +40,5 @@ protected Object clone() throws CloneNotSupportedException
 Плюсы таких вариантов заключается в том, что это проще, клиент получает объект определенного типа, не отлавливает исключения, можно работать с `final` полями.
 
 Этот вариант является гораздо более предпочтительным.
+
 [Static method for clone](https://github.com/aarexer/java-ex/blob/master/patterns/src/main/java/good/overriding/clone/PersonToClone.java#L28-L30)
