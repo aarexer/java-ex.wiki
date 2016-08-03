@@ -45,3 +45,28 @@ for(int index = 0; index < array.len; index++)
 private int maxSize = 10;
 private Object objectClassInPackage;
 ```
+
+Если используем константы, то записываем их в верхнем регистре.
+```java
+public static final int MAX_VALUE = 64;
+private static final String name = "NAME_1";
+```
+Это общее правило.
+
+#### Наименование методов.
+Методы называем в camleCase нотации, при этом имя метода должно отображать то, что он делает и возвращает.
+Недопустимо использование чего-то вроде: 
+```java
+//подчеркивание лишнее - плохо
+public void send_request() {}
+//начинается с большой буквы - плохо
+public void SendRequest() {}
+//название метода не отображает его суть - плохо
+public void methodOne() {}
+```
+Так как название совершенно бесполезно и в дальнейшем обязательно возникнут трудности с поддержкой такого кода.
+
+Хорошим вариантом будет, например:
+```java
+public boolean sendRequest() {}
+```
