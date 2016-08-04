@@ -37,3 +37,14 @@ Example.class.getResource("test.txt")
 
 Два примера использования:
 [Resources example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/examples/res/ResourceExample.java)
+
+//todo issue
+
+#### Работа с jar
+Помните, что если вы читаете ресурс из jar и используете '/', то необходимо использовать:
+```java
+getResourceAsStream(...);
+```
+
+Иначе вы получите `java.lang.IllegalArgumentException`
+
