@@ -35,4 +35,4 @@ Example.class.getResource("test.txt")
 
 Где classpath - это ваш заданный classpath. 
 Два примера использования:
-//todo example
+[Resources example](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/examples/res/ResourceExample.java)
