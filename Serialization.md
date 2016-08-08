@@ -176,3 +176,6 @@ Gson gsonBuilder = new GsonBuilder().setPrettyPrinting().create();
 Все собираем методами, отсюда - все прозрачно и ясно.
 
 //todo код
+
+##CSV Serialization
+//todo
