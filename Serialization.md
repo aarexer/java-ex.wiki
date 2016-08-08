@@ -175,7 +175,7 @@ Gson gsonBuilder = new GsonBuilder().setPrettyPrinting().create();
 Отличный выбор, простой и мощный, без метаданных и аннотаций.
 Все собираем методами, отсюда - все прозрачно и ясно.
 
-//todo код
+[Example of usage](https://github.com/aarexer/java-ex/blob/master/code-examples/src/main/java/core/serialization/example/json/Example.java)
 
 ##CSV Serialization
 Наряду с записью в xml, json и прочее можно записывать еще в csv-файлы.
